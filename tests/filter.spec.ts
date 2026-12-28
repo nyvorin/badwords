@@ -102,3 +102,19 @@ test('clean: Should not throw exceptions when nothing but whitespace passed to f
   )
   t.is(filter.clean(''), '')
 })
+
+test('clean: Should start each delimiter search at the beginning', (t) => {
+  const filter = new Filter()
+  filter.clean('... hi')
+  t.is(filter.clean('ass'), '***')
+  filter.clean('> hi')
+  t.is(filter.clean('my_name is bob'), 'myname is bob')
+})
+
+test('clean: Should leave a supplied global splitRegex unchanged', (t) => {
+  const splitRegex = / /g
+  splitRegex.lastIndex = 5
+  const filter = new Filter({ splitRegex })
+  t.is(filter.clean('bad ass'), 'bad ***')
+  t.is(splitRegex.lastIndex, 5)
+})
