@@ -117,7 +117,7 @@ export class Filter {
    * @param {string} input - String to filter.
    */
   clean(input: string): string {
-    const delimiter = this.splitRegex.exec(input)
+    const delimiter = new RegExp(this.splitRegex).exec(input)
 
     if (!input || !delimiter) {
       return input
